@@ -1,0 +1,39 @@
+version: "3.1"
+
+services:
+  synapse:
+    image: matrixdotorg/synapse:latest
+    container_name: synapse
+    restart: always
+    expose:
+      - 8008
+    environment:
+      VIRTUAL_HOST: matrix.del-ta.ru
+      VIRTUAL_PORT: 8008
+      LETSENCRYPT_HOST: matrix.del-ta.ru
+      LETSENCRYPT_EMAIL: i.shapkin@it-ots.ru
+      SYNAPSE_SERVER_NAME: del-ta.ru
+      SYNAPSE_REPORT_STATS: "no"
+    volumes:
+      - synapse-data:/data
+
+  element:
+    image: vectorim/element-web:latest
+    container_name: element
+    restart: always
+    expose:
+      - 80
+    environment:
+      VIRTUAL_HOST: element.del-ta.ru
+      LETSENCRYPT_HOST: element.del-ta.ru
+      LETSENCRYPT_EMAIL: i.shapkin@it-ots.ru
+    volumes:
+      - ./config.json:/app/config.json:ro
+
+volumes:
+  synapse-data:
+
+networks:
+  default:
+    external:
+      name: nginx-proxy
