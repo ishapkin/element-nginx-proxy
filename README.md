@@ -16,16 +16,33 @@ Self-hosted messenger based on the [Matrix](https://matrix.org/) protocol, using
    docker network create nginx-proxy
    ```
 
-2. Edit `docker-compose.yml` — replace `example.com` with your domain.
+2. Copy the environment file and fill in your values:
+   ```bash
+   cp .env.example .env
+   ```
 
-3. Edit `config.json` — set your homeserver address.
+   Edit `.env`:
+   ```env
+   DOMAIN=yourdomain.com
+   MATRIX_HOST=matrix.yourdomain.com
+   ELEMENT_HOST=element.yourdomain.com
+   LETSENCRYPT_EMAIL=you@yourdomain.com
+   REGISTRATION_SHARED_SECRET=<generate-a-random-string>
+   MACAROON_SECRET_KEY=<generate-a-random-string>
+   FORM_SECRET=<generate-a-random-string>
+   ```
 
-4. Start the services:
+   Generate secrets with:
+   ```bash
+   openssl rand -hex 32
+   ```
+
+3. Start the services:
    ```bash
    docker compose up -d
    ```
 
-5. Register the first user:
+4. Register the first user:
    ```bash
    docker exec -it synapse register_new_matrix_user -c /data/homeserver.yaml http://localhost:8008
    ```
@@ -33,13 +50,14 @@ Self-hosted messenger based on the [Matrix](https://matrix.org/) protocol, using
 ## Structure
 
 ```
-├── docker-compose.yml       # Synapse + Element Web
-├── config.json              # Element Web configuration
-├── nginx.conf               # nginx config for Element
+├── docker-compose.yml          # Synapse + Element Web
+├── .env.example                # Environment variables template
+├── config.json.template        # Element Web configuration template
+├── homeserver.yaml.template    # Synapse configuration template
+├── nginx.conf                  # nginx config for Element
 └── synapse-data/
-    ├── homeserver.yaml      # Synapse configuration
-    ├── log.config           # Logging settings
-    └── signing.key          # Server signing key
+    ├── log.config              # Logging settings
+    └── signing.key             # Server signing key
 ```
 
 ## Requirements

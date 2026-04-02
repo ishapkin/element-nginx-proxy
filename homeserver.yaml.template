@@ -1,4 +1,4 @@
-server_name: "example.com"
+server_name: "${DOMAIN}"
 pid_file: /data/homeserver.pid
 
 listeners:
@@ -18,14 +18,14 @@ database:
 log_config: "/data/log.config"
 media_store_path: /data/media_store
 
-registration_shared_secret: "879aa5c5af80d49e5ebcbcdaf435317bb7de7fb5ac561edd7342bf34e3fb46b5"
+registration_shared_secret: "${REGISTRATION_SHARED_SECRET}"
 report_stats: false
-macaroon_secret_key: "8e1c4016079f954408b282b1ebab81797cf62c11cc3359f683b7bf8dc10a6ca2"
-form_secret: "94b76b847b01f76fbac3f540ae76c1769c17c9347f512fff86f892b37d2b44fc"
+macaroon_secret_key: "${MACAROON_SECRET_KEY}"
+form_secret: "${FORM_SECRET}"
 signing_key_path: "/data/signing.key"
 
 trusted_key_servers:
   - server_name: "matrix.org"
 
 serve_server_wellknown: true
-public_baseurl: "https://matrix.example.com/"
+public_baseurl: "https://${MATRIX_HOST}/"

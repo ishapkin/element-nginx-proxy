@@ -5,15 +5,28 @@ services:
     image: matrixdotorg/synapse:latest
     container_name: synapse
     restart: always
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        apt-get update -qq && apt-get install -y -qq gettext-base > /dev/null 2>&1
+        envsubst < /data/homeserver.yaml.template > /data/homeserver.yaml
+        exec /start.py
     expose:
       - "8008"
     environment:
-      - VIRTUAL_HOST=matrix.example.com
+      - VIRTUAL_HOST=${MATRIX_HOST}
       - VIRTUAL_PORT=8008
-      - LETSENCRYPT_HOST=matrix.example.com
-      - LETSENCRYPT_EMAIL=you@example.com
+      - LETSENCRYPT_HOST=${MATRIX_HOST}
+      - LETSENCRYPT_EMAIL=${LETSENCRYPT_EMAIL}
+      - DOMAIN=${DOMAIN}
+      - MATRIX_HOST=${MATRIX_HOST}
+      - REGISTRATION_SHARED_SECRET=${REGISTRATION_SHARED_SECRET}
+      - MACAROON_SECRET_KEY=${MACAROON_SECRET_KEY}
+      - FORM_SECRET=${FORM_SECRET}
     volumes:
       - ./synapse-data:/data
+      - ./homeserver.yaml.template:/data/homeserver.yaml.template:ro
     networks:
       - nginx-proxy
 
@@ -22,14 +35,22 @@ services:
     container_name: element
     restart: always
     user: root
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        envsubst < /app/config.json.template > /app/config.json
+        exec nginx -g 'daemon off;'
     expose:
       - "80"
     environment:
-      - VIRTUAL_HOST=element.example.com
-      - LETSENCRYPT_HOST=element.example.com
-      - LETSENCRYPT_EMAIL=you@example.com
+      - VIRTUAL_HOST=${ELEMENT_HOST}
+      - LETSENCRYPT_HOST=${ELEMENT_HOST}
+      - LETSENCRYPT_EMAIL=${LETSENCRYPT_EMAIL}
+      - DOMAIN=${DOMAIN}
+      - MATRIX_HOST=${MATRIX_HOST}
     volumes:
-      - ./config.json:/app/config.json:ro
+      - ./config.json.template:/app/config.json.template:ro
     networks:
       - nginx-proxy
 
