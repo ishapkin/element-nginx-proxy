@@ -63,5 +63,5 @@
 ## Требования
 
 - Docker и Docker Compose
-- Запущенный [nginx-proxy](https://github.com/nginx-proxy/nginx-proxy) с [acme-companion](https://github.com/nginx-proxy/acme-companion) для SSL
+- Запущенный [nginx-proxy + Let's Encrypt](https://github.com/ishapkin/nginx-proxy-letsencrypt) для обратного прокси и автоматического SSL
 - Домен с DNS-записями, указывающими на сервер

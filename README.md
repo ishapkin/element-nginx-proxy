@@ -65,5 +65,5 @@ Self-hosted messenger based on the [Matrix](https://matrix.org/) protocol, using
 ## Requirements
 
 - Docker and Docker Compose
-- Running [nginx-proxy](https://github.com/nginx-proxy/nginx-proxy) with [acme-companion](https://github.com/nginx-proxy/acme-companion) for SSL
+- Running [nginx-proxy + Let's Encrypt](https://github.com/ishapkin/nginx-proxy-letsencrypt) for reverse proxy and automatic SSL
 - Domain with DNS records pointing to the server
