@@ -1,4 +1,4 @@
-server_name: "del-ta.ru"
+server_name: "example.com"
 pid_file: /data/homeserver.pid
 
 listeners:
@@ -28,4 +28,4 @@ trusted_key_servers:
   - server_name: "matrix.org"
 
 serve_server_wellknown: true
-public_baseurl: "https://matrix.del-ta.ru/"
+public_baseurl: "https://matrix.example.com/"

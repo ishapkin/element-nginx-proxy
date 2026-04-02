@@ -8,10 +8,10 @@ services:
     expose:
       - "8008"
     environment:
-      - VIRTUAL_HOST=matrix.del-ta.ru
+      - VIRTUAL_HOST=matrix.example.com
       - VIRTUAL_PORT=8008
-      - LETSENCRYPT_HOST=matrix.del-ta.ru
-      - LETSENCRYPT_EMAIL=i.shapkin@it-ots.ru
+      - LETSENCRYPT_HOST=matrix.example.com
+      - LETSENCRYPT_EMAIL=you@example.com
     volumes:
       - ./synapse-data:/data
     networks:
@@ -25,9 +25,9 @@ services:
     expose:
       - "80"
     environment:
-      - VIRTUAL_HOST=element.del-ta.ru
-      - LETSENCRYPT_HOST=element.del-ta.ru
-      - LETSENCRYPT_EMAIL=i.shapkin@it-ots.ru
+      - VIRTUAL_HOST=element.example.com
+      - LETSENCRYPT_HOST=element.example.com
+      - LETSENCRYPT_EMAIL=you@example.com
     volumes:
       - ./config.json:/app/config.json:ro
     networks:
