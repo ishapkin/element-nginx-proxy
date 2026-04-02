@@ -1,5 +1,7 @@
 # Element + Synapse Self-Hosted
 
+[Русская версия](docs/README.ru.md)
+
 Self-hosted messenger based on the [Matrix](https://matrix.org/) protocol, using [Synapse](https://github.com/element-hq/synapse) as the homeserver and [Element Web](https://github.com/element-hq/element-web) as the client.
 
 ## Stack
